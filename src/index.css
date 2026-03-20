@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #000000;
+  --color-secondary: #333333;
+  --color-sakura: rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-white text-black transition-colors duration-300 overflow-x-hidden;
+    user-select: none;
+  }
+  
+  .dark body {
+    @apply bg-[#0a0a0a] text-white;
+    --color-sakura: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Sakura Petal Animation */
+.sakura-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  background-color: var(--color-sakura);
+  border-radius: 150% 0 150% 0;
+  backdrop-filter: blur(1px);
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+  100% { transform: translateY(110vh) translateX(100px) rotate(360deg); }
+}
+
+/* Smooth Glassmorphism */
+.glass {
+  @apply bg-white/80 dark:bg-black/80 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)];
+}
+
+.glass-card {
+  @apply bg-white dark:bg-[#1a1a1a] border border-black/5 dark:border-white/5 shadow-sm hover:shadow-md transition-all duration-300 rounded-[2rem];
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-black/20 dark:bg-white/20 rounded-full; }
+
+/* Anti-screenshot overlay */
+.screenshot-guard {
+  @apply fixed inset-0 pointer-events-none z-[9999] opacity-0;
+  background: repeating-linear-gradient(45deg, rgba(0,0,0,0.01) 0, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 10px);
+}
+
+@media print { body { display: none !important; } }
+
+/* Smooth Tab Transitions */
+.tab-content {
+  @apply transition-all duration-500 ease-out;
+}
+

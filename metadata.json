@@ -1,0 +1,5 @@
+{
+  "name": "AI STUDY - GIA BẢO K24",
+  "description": "Nền tảng học tập và giải trí AI đa năng với tính năng nhắn tin, giải đố, và quản lý hệ thống chuyên nghiệp.",
+  "requestFramePermissions": ["camera", "microphone"]
+}

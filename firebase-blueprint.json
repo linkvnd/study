@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Thông tin người dùng hệ thống",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "birthDate": { "type": "string" },
+        "location": { "type": "string" },
+        "streakCount": { "type": "number" },
+        "lastCheckIn": { "type": "string", "format": "date-time" },
+        "customId": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Tin nhắn trong hệ thống chat cộng đồng",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "text": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPhoto": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["text", "image", "video", "file", "voice"] },
+        "mediaUrl": { "type": "string" },
+        "fileName": { "type": "string" },
+        "reactions": { "type": "object" }
+      },
+      "required": ["senderId", "timestamp", "type"]
+    },
+    "ChatHistory": {
+      "title": "ChatHistory",
+      "description": "Lịch sử trò chuyện với AI",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "prompt": { "type": "string" },
+        "response": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "hasAttachment": { "type": "boolean" }
+      },
+      "required": ["userId", "prompt", "response", "timestamp"]
+    },
+    "Music": {
+      "title": "Music",
+      "description": "Danh sách nhạc hệ thống",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "uploadedBy": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "url", "timestamp"]
+    },
+    "Puzzle": {
+      "title": "Puzzle",
+      "description": "Câu đố mẹo",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "hint": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["question", "answer"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Cài đặt hệ thống",
+      "type": "object",
+      "properties": {
+        "messagingEnabled": { "type": "boolean" },
+        "chatTabName": { "type": "string" },
+        "introMessage": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Thông tin cá nhân người dùng"
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Tin nhắn cộng đồng"
+    },
+    "/chat_history/{historyId}": {
+      "schema": "ChatHistory",
+      "description": "Lịch sử AI"
+    },
+    "/music/{musicId}": {
+      "schema": "Music",
+      "description": "Nhạc hệ thống"
+    },
+    "/puzzles/{puzzleId}": {
+      "schema": "Puzzle",
+      "description": "Câu đố"
+    },
+    "/settings/global": {
+      "schema": "AppSettings",
+      "description": "Cài đặt toàn cục"
+    }
+  }
+}
